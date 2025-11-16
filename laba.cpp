@@ -2,31 +2,48 @@
  * Автор: Кондратенко Павел    *
  *                             *
  *******************************/
- 
+
 #include <iostream>
+#include <fstream>
+#include <string>
 
 using namespace std;
 
-  int main() {
-  int Arab[10] = {400, 300, 200, 90, 70, 60, 9, 7, 6, 1};
-  string Roman[10] = {"CD", "CCC", "CC", "XC", "LXX", "LX", "IX", "VII", "VI", "I"};
-  string translate = " ";
-  int number, currentVariable;
-
-  cout<< "Enter a number < 3000: ";
-  cin >> number;
-  while (number > 0) {
-    for (currentVariable = 0;currentVariable < 10; ++currentVariable) {
-      if (number > Arab[currentVariable]) {
-      translate += Roman[currentVariable]; 
-      number -= Arab[currentVariable];
-    }
-      }
+int main() {
+  ifstream fin("111.txt");
+  if (!fin) {
+  cout << "Не удалось открыть файл." << endl;
+  return 1;
   }
 
-  cout << translate;
+  string line;
+  getline(fin, line);
 
-    
-    
-  return 0;
+  fin.close();
+
+
+  for (size_t СurrentVariableFirst = 0; СurrentVariableFirst < line.length(); ++СurrentVariableFirst) {
+    char current_char = line[СurrentVariableFirst];
+    bool already_counted = false;
+
+  for (size_t СurrentVariableTwo = 0; СurrentVariableTwo < СurrentVariableFirst; ++СurrentVariableTwo) {
+    if (line[СurrentVariableTwo] == current_char) {
+    already_counted = true;
+    break;
+    }
+  }
+
+    if (!already_counted) {
+        int count = 0;
+        for (size_t СurrentVariableThree = 0; СurrentVariableThree < line.length(); ++СurrentVariableThree) {
+            if (line[СurrentVariableThree] == current_char) {
+                count++;
+            }
+        }
+
+            cout << current_char << " встречается " << count << " раз(а)" << endl;
+    }
+}
+
+    return 0;
 }
